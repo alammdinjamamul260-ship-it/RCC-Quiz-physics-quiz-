@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RADIANT COACHING CENTRE</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#131b21;color:#fff;font-family:Arial,sans-serif;padding:15px}
+button{cursor:pointer;border:0;border-radius:12px;padding:14px;font-size:17px;font-weight:bold}
+.container{max-width:700px;margin:auto}
+.intro{text-align:center;min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:15px;overflow:hidden}
+.scene{position:relative;width:100%;height:340px;max-width:430px;display:flex;justify-content:center;align-items:flex-end}
+.tree-svg{width:100%;height:100%;overflow:visible}
+.trunk{fill:none;stroke:#80512f;stroke-width:13;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:650;stroke-dashoffset:650;animation:drawTree 3s ease-out forwards}
+.branch{fill:none;stroke:#80512f;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:220;stroke-dashoffset:220;animation:drawBranch 1.8s ease-out 1.8s forwards}
+.branch.small{stroke-width:5;stroke-dasharray:120;stroke-dashoffset:120;animation-delay:2.35s}
+@keyframes drawTree{to{stroke-dashoffset:0}}
+@keyframes drawBranch{to{stroke-dashoffset:0}}
+.leaf{fill:#31c96b;opacity:0;transform-box:fill-box;transform-origin:center;animation:leafPop .65s ease-out forwards}
+.leaf.l1{animation-delay:3.05s}.leaf.l2{animation-delay:3.25s}.leaf.l3{animation-delay:3.45s}
+@keyframes leafPop{0%{opacity:0;transform:scale(0)}70%{opacity:1;transform:scale(1.2)}100%{opacity:1;transform:scale(1)}}
+.flower{opacity:0;transform-box:fill-box;transform-origin:center;animation:bloom .8s cubic-bezier(.2,1.5,.5,1) forwards}
+.flower.f1{animation-delay:3.65s}.flower.f2{animation-delay:3.9s}.flower.f3{animation-delay:4.15s}.flower.f4{animation-delay:4.4s}
+@keyframes bloom{0%{opacity:0;transform:scale(0) rotate(-25deg)}75%{opacity:1;transform:scale(1.25) rotate(10deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+.flower-center{fill:#ffe45e}
+.sparkle{fill:#fff7ad;opacity:0;filter:drop-shadow(0 0 5px #fff);animation:twinkle 1.4s ease-in-out 4.7s infinite alternate}
+@keyframes twinkle{from{opacity:.15;transform:scale(.55)}to{opacity:1;transform:scale(1.25)}}
+
+/* Dreamy night-garden blossom animation inspired by the reference image */
+.scene{height:370px;max-width:460px;align-items:flex-end;isolation:isolate}
+.night-garden{position:absolute;inset:0;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse at 50% 88%,#183b3b 0%,#071817 43%,#020708 100%);box-shadow:inset 0 -18px 45px #0d3028,0 0 28px #60e8df22}
+.night-garden:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#c8ffff 1px,transparent 1.5px),radial-gradient(#8de8dc 1px,transparent 1.5px);background-size:47px 43px,71px 59px;background-position:8px 4px,27px 19px;opacity:.28;animation:nightSpark 4s ease-in-out infinite alternate}
+@keyframes nightSpark{to{opacity:.65}}
+.ground{position:absolute;bottom:-18px;left:-5%;width:110%;height:75px;border-radius:50% 50% 0 0;background:linear-gradient(#173d32,#071510 65%)}
+.plant{position:absolute;bottom:34px;width:5px;border-radius:100% 0 100% 0;background:linear-gradient(90deg,#315f49,#9bd9a5);transform-origin:bottom;transform:scaleY(0);animation:stemGrow 1.7s ease-out forwards}
+@keyframes stemGrow{to{transform:scaleY(1)}}
+.stem-a{height:180px;left:48%;animation-delay:.6s}.stem-b{height:145px;left:34%;animation-delay:.9s}.stem-c{height:160px;left:64%;animation-delay:1.1s}
+.gleaf{position:absolute;width:34px;height:15px;background:linear-gradient(135deg,#a8d9b3,#285d48);border-radius:100% 0 100% 0;opacity:0;transform:scale(0);animation:leafUnfurl .8s ease-out forwards}
+.gleaf.a1{left:calc(48% - 30px);bottom:115px;transform:rotate(28deg)}.gleaf.a2{left:48%;bottom:150px;transform:rotate(-38deg)}.gleaf.b1{left:calc(34% - 28px);bottom:95px;transform:rotate(25deg)}.gleaf.c1{left:64%;bottom:105px;transform:rotate(-35deg)}
+@keyframes leafUnfurl{to{opacity:.95;transform:rotate(0) scale(1)}}
+.flower-head{position:absolute;width:72px;height:72px;opacity:0;transform:scale(.05);animation:headBloom 1.2s cubic-bezier(.2,1.4,.4,1) forwards;filter:drop-shadow(0 0 12px #9ffaff99)}
+.head-a{left:calc(48% - 34px);bottom:205px;animation-delay:2.1s}.head-b{left:calc(34% - 31px);bottom:170px;transform:scale(.05);animation-delay:2.45s}.head-c{left:calc(64% - 31px);bottom:185px;animation-delay:2.8s}
+@keyframes headBloom{0%{opacity:0;transform:scale(.05) rotate(-35deg)}75%{opacity:1;transform:scale(1.13) rotate(8deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+.petal{position:absolute;left:50%;top:50%;width:22px;height:34px;margin:-30px 0 0 -11px;border-radius:75% 75% 48% 48%;transform-origin:50% 30px;background:radial-gradient(ellipse at 50% 75%,#fffbd0 0%,#c9ffff 42%,#72c9ce 100%);box-shadow:inset 0 -3px 7px #4c9da5aa}
+.petal:nth-child(1){transform:rotate(0deg)}.petal:nth-child(2){transform:rotate(45deg)}.petal:nth-child(3){transform:rotate(90deg)}.petal:nth-child(4){transform:rotate(135deg)}.petal:nth-child(5){transform:rotate(180deg)}.petal:nth-child(6){transform:rotate(225deg)}.petal:nth-child(7){transform:rotate(270deg)}.petal:nth-child(8){transform:rotate(315deg)}
+.flower-core{position:absolute;left:50%;top:50%;width:15px;height:15px;margin:-7px;border-radius:50%;background:radial-gradient(circle,#fff,#fff3a4 55%,#e3bd5b);box-shadow:0 0 12px #fff7b0}
+.grass{position:absolute;bottom:25px;width:4px;border-radius:100% 0 0 0;transform-origin:bottom;transform:scaleY(0);background:linear-gradient(#a0d49b,#1b513d);animation:grassRise 1.8s ease-out forwards}
+@keyframes grassRise{to{transform:scaleY(1)}}
+.grass.g1{left:12%;height:130px;animation-delay:.4s;rotate:-13deg}.grass.g2{left:18%;height:95px;animation-delay:.7s;rotate:12deg}.grass.g3{right:15%;height:135px;animation-delay:.5s;rotate:14deg}.grass.g4{right:22%;height:100px;animation-delay:.8s;rotate:-12deg}.grass.g5{left:78%;height:70px;animation-delay:1s;rotate:22deg}
+
+.bulb-wrap{position:absolute;right:9%;top:12px;font-size:62px;opacity:0;transform:scale(.3);animation:bulbOn .8s ease-out 5.05s forwards}
+.bulb-wrap::after{content:"";position:absolute;inset:4px;border-radius:50%;box-shadow:0 0 28px 15px #ffe66b;opacity:0;animation:glow .9s ease-in-out 5.65s infinite alternate}
+@keyframes bulbOn{to{opacity:1;transform:scale(1)}}
+@keyframes glow{to{opacity:1}}
+.brand{color:#fbbf24;font-size:clamp(22px,5vw,30px);opacity:0;transform:translateY(18px);animation:showBrand .8s ease-out 6s forwards}
+@keyframes showBrand{to{opacity:1;transform:translateY(0)}}
+.sub{color:#94a3b8;opacity:0;animation:fadeIn .7s ease-out 6.5s forwards}
+.start{background:#fbbf24;color:#111;opacity:0;transform:translateY(12px);animation:fadeIn .7s ease-out 7s forwards}
+@keyframes fadeIn{to{opacity:1;transform:translateY(0)}}
+.quiz,.result{display:none;padding-top:25px}
+.header,.card,.resultbox{background:#1e293b;padding:20px;border-radius:15px;margin-bottom:15px}
+.header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.timer{color:#ff5555;font-size:22px;font-weight:bold}
+.qtag{color:#fbbf24;margin-bottom:12px}
+.question{font-size:21px;line-height:1.5}
+.options{display:grid;gap:12px;margin:15px 0}
+.option{background:#0f172a;color:white;border:2px solid #334155;text-align:left}
+.option.selected{border-color:#fbbf24;background:#66501b}
+.option.mark-correct{border-color:#22c55e;background:#123d2b}
+.option.mark-wrong{border-color:#ef4444;background:#4a1d26}
+.bulb{float:right;font-size:20px;margin-left:10px;filter:drop-shadow(0 0 6px currentColor)}
+.bulb.green{color:#4ade80}.bulb.red{color:#f87171}
+.nav{display:flex;gap:10px}
+.nav button{flex:1}
+.prev{background:#475569;color:white}
+.next{background:#38bdf8;color:#111}
+.submit{background:#22c55e;color:white}
+.result{text-align:center}
+.score{font-size:55px;color:#fbbf24;margin:20px}
+.review{margin-top:22px;text-align:left}
+.review-item{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px;margin:12px 0}
+.review-item.good{border-left:5px solid #22c55e}
+.review-item.bad{border-left:5px solid #ef4444}
+.review-item.skip{border-left:5px solid #f59e0b}
+.review-item p{margin:7px 0;line-height:1.5}
+.review-status{font-weight:700;margin-bottom:8px}
+.answer-correct{color:#4ade80}
+.answer-wrong{color:#f87171}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#0f172a;padding:15px;border-radius:10px}
+.stat strong{display:block;font-size:25px;margin-top:8px}
+.full{position:fixed;right:10px;top:10px;background:#334155;color:white;z-index:10;padding:9px;font-size:14px}
+@media(prefers-reduced-motion:reduce){
+.trunk,.branch,.leaf,.flower,.bulb-wrap,.bulb-wrap::after,.brand,.sub,.start{animation-duration:.01ms!important;animation-delay:0ms!important}
+}
+
+/* Lamp Login V3 inspired intro animation - no flowers */
+.lamp-scene{position:relative;width:min(100%,680px);height:350px;margin:8px auto 18px;background:radial-gradient(ellipse at 24% 48%,#4a2819 0%,#1b100d 42%,#050506 78%);border:1px solid #34251f;border-radius:18px;overflow:hidden;display:flex;align-items:center;justify-content:space-around;isolation:isolate;box-shadow:0 20px 55px #0009}
+.lamp-glow{position:absolute;left:3%;top:4%;width:50%;height:90%;background:radial-gradient(ellipse,#ffbd6a55 0%,#d8793530 36%,transparent 72%);animation:glowPulse 3s ease-in-out infinite alternate}
+.lamp{position:relative;width:180px;height:300px;flex:0 0 40%;z-index:1;animation:lampRise 1.4s ease-out both}
+.shade{position:absolute;left:37px;top:28px;width:105px;height:91px;background:linear-gradient(100deg,#b86e2e,#ffe0a1 45%,#d58b43);border-radius:24px 24px 42px 42px/18px 18px 25px 25px;box-shadow:0 0 34px #ffbd6a99,inset -12px -8px 16px #9b572e55}
+.shade:after{content:"";position:absolute;left:-5px;right:-5px;bottom:-5px;height:13px;border-radius:50%;background:linear-gradient(#ffe8b8,#d18a46)}
+.bulb-neck{position:absolute;left:80px;top:117px;width:20px;height:22px;background:linear-gradient(90deg,#a85e2a,#ffe0a0,#b56a32);border-radius:0 0 9px 9px}
+.lamp-stem{position:absolute;left:87px;top:135px;width:7px;height:145px;background:linear-gradient(90deg,#5b4634,#d6b47c,#4d392b)}
+.lamp-joint{position:absolute;left:81px;top:196px;width:19px;height:7px;background:#c79b5a;border-radius:5px}
+.lamp-base{position:absolute;left:51px;bottom:7px;width:80px;height:17px;background:linear-gradient(#5d5148,#171515);border-radius:50%;box-shadow:0 5px 13px #000}
+.pull-cord{position:absolute;left:104px;top:128px;width:2px;height:65px;background:#e7d0ad;transform-origin:top;animation:cordSwing 2.6s ease-in-out infinite}
+.pull-cord:after{content:"";position:absolute;bottom:-4px;left:-2px;width:6px;height:9px;background:#dfc59b;border-radius:4px}
+.login-card{z-index:2;width:43%;max-width:275px;min-width:185px;padding:22px 17px;background:linear-gradient(145deg,#17131aee,#08070bf2);border:1px solid #49372f;border-radius:15px;text-align:left;box-shadow:0 15px 35px #0009;animation:cardIn 1s .35s both}
+.login-card small{font-size:8px;letter-spacing:2px;color:#b98b62}
+.login-card h2{font-family:Georgia,serif;font-weight:400;font-size:25px;margin:14px 0 2px;color:#fff0dc}
+.login-card p{font-family:Georgia,serif;font-style:italic;color:#c8aa91;font-size:13px;margin-bottom:18px}
+.fake-field{padding:10px 8px;margin:9px 0;border:1px solid #514034;border-radius:7px;color:#c9b6a5;font-size:11px;background:#0b090d}
+.fake-signin{margin-top:15px;padding:11px;text-align:center;border-radius:8px;background:linear-gradient(90deg,#f3b96f,#ffe0a0,#d98b45);color:#28170c;font-weight:800;font-size:11px;letter-spacing:1px;box-shadow:0 0 18px #e8a65b66}
+.card-foot{display:block;text-align:center;margin-top:15px;color:#97785f!important;font-size:7px!important}
+@keyframes glowPulse{from{opacity:.55;transform:scale(.94)}to{opacity:1;transform:scale(1.06)}}
+@keyframes cordSwing{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(10deg)}}
+@keyframes lampRise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardIn{from{opacity:0;transform:translateX(25px)}to{opacity:1;transform:translateX(0)}}
+@media(max-width:480px){.lamp-scene{height:300px}.lamp{transform:scale(.83);margin-left:-10px}.login-card{min-width:0;width:48%;padding:14px 10px}.login-card h2{font-size:20px}.fake-field{font-size:9px;padding:8px 5px}}
+
+
+/* Sequential cinematic pull-cord -> lamp -> garden -> Indian tricolour -> rose -> RCC title */
+body{background:#090b18;color:#f7f5ff}
+.stage{position:relative;width:min(100%,680px);height:390px;margin:8px auto 12px;overflow:hidden;border:1px solid #55452f;border-radius:22px;background:radial-gradient(ellipse at 28% 52%,#57321d 0%,#24150f 38%,#090a12 78%);box-shadow:0 18px 55px #000b;isolation:isolate}
+.lamp-halo{position:absolute;left:0;top:0;width:58%;height:100%;background:radial-gradient(ellipse,#ffbd6a55,transparent 70%);opacity:0;animation:haloOn 1.1s 2.25s forwards}
+.lamp-art{position:absolute;left:8%;bottom:18px;width:190px;height:330px;animation:lampEnter 1s .2s both}
+.lamp-shade{position:absolute;left:37px;top:28px;width:108px;height:92px;border-radius:25px 25px 43px 43px;background:linear-gradient(100deg,#b86e2e,#ffe3a6 46%,#c87937);box-shadow:0 0 25px #ffb75a55,inset -10px -8px 16px #9b572e66}
+.lamp-shade:after{content:"";position:absolute;left:-5px;right:-5px;bottom:-5px;height:13px;border-radius:50%;background:linear-gradient(#fff0c9,#c98542)}
+.lamp-light{position:absolute;left:35px;top:95px;width:115px;height:155px;background:radial-gradient(ellipse,#ffe9a477,transparent 70%);opacity:0;animation:lampGlow .8s 2.35s forwards}
+.lamp-pole{position:absolute;left:87px;top:120px;width:8px;height:190px;background:linear-gradient(90deg,#4b392d,#e0c18b,#4a3325)}
+.lamp-foot{position:absolute;left:51px;bottom:7px;width:80px;height:18px;border-radius:50%;background:linear-gradient(#77614c,#171515);box-shadow:0 5px 14px #000}
+.rope{position:absolute;left:139px;top:113px;width:2px;height:78px;background:#f2d8ae;transform-origin:top;animation:pullRope 2.15s 1.15s cubic-bezier(.5,0,.3,1) both}
+.rope-knob{position:absolute;left:135px;top:187px;width:10px;height:14px;border-radius:5px;background:#f0d0a0;animation:pullKnob 2.15s 1.15s both}
+@keyframes pullRope{0%,22%{transform:rotate(0) scaleY(1)}42%{transform:rotate(-18deg) scaleY(1.35)}60%{transform:rotate(15deg) scaleY(.82)}78%,100%{transform:rotate(0) scaleY(1)}}
+@keyframes pullKnob{0%,22%{transform:translateY(0)}42%{transform:translateY(27px)}60%{transform:translateY(-8px)}78%,100%{transform:translateY(0)}}
+@keyframes lampGlow{to{opacity:1;filter:drop-shadow(0 0 22px #ffc15d)}}
+@keyframes haloOn{to{opacity:1}}
+@keyframes lampEnter{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+.sprout{position:absolute;bottom:25px;width:4px;height:0;border-radius:100%;background:linear-gradient(#a9e9a4,#27623d);transform-origin:bottom;animation:sproutGrow 1.3s 3.05s ease-out forwards;opacity:0}
+.sprout i,.sprout b{position:absolute;width:35px;height:15px;border-radius:100% 0 100% 0;background:linear-gradient(135deg,#b8f1a4,#27864e);opacity:0;animation:leafAppear .6s 3.95s forwards}
+.sprout i{left:-31px;top:38px;transform:rotate(18deg)}.sprout b{left:2px;top:18px;transform:rotate(-28deg)}
+.s1{left:43%;height:150px}.s2{left:54%;height:110px;animation-delay:3.25s}.s3{left:65%;height:135px;animation-delay:3.45s}
+@keyframes sproutGrow{to{height:150px;opacity:1}}
+@keyframes leafAppear{to{opacity:1}}
+.tricolor{position:absolute;right:12%;top:42px;width:112px;height:75px;opacity:0;transform:translateX(35px) scale(.8);animation:flagReveal .9s 5.1s forwards;filter:drop-shadow(0 5px 8px #0008)}
+.tricolor span{display:block;height:25px}.tricolor span:nth-child(1){background:#ff9933}.tricolor span:nth-child(2){background:#fff}.tricolor span:nth-child(3){background:#138808}.tricolor em{position:absolute;left:45px;top:24px;color:#17468b;font-style:normal;font-size:21px;line-height:25px}
+.tricolor:before{content:"";position:absolute;left:-5px;top:-8px;width:4px;height:112px;background:#d5bd8c}.tricolor:after{content:"";position:absolute;left:-12px;bottom:-5px;width:20px;height:6px;border-radius:50%;background:#d5bd8c}
+@keyframes flagReveal{to{opacity:1;transform:translateX(0) scale(1)}}
+.rose{position:absolute;right:17%;bottom:45px;width:78px;height:78px;opacity:0;transform:scale(.05) rotate(-35deg);animation:roseBloom 1.25s 6.25s cubic-bezier(.2,1.4,.4,1) forwards;filter:drop-shadow(0 0 14px #ff4c7a99)}
+.rose i{position:absolute;left:24px;top:18px;width:30px;height:42px;border-radius:80% 80% 55% 55%;background:radial-gradient(ellipse at 50% 75%,#ffb0c0,#e51d55 58%,#8c1239);transform-origin:50% 30px}
+.rose i:nth-child(1){transform:rotate(0)}.rose i:nth-child(2){transform:rotate(60deg)}.rose i:nth-child(3){transform:rotate(120deg)}.rose i:nth-child(4){transform:rotate(180deg)}.rose i:nth-child(5){transform:rotate(240deg)}.rose i:nth-child(6){transform:rotate(300deg)}.rose b{position:absolute;left:34px;top:31px;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle,#ffe59a,#b91c4b)}
+@keyframes roseBloom{to{opacity:1;transform:scale(1) rotate(0)}}
+.stage-stars{position:absolute;top:18px;left:40%;color:#ffe6a7;letter-spacing:8px;opacity:0;animation:starsIn 1s 6.8s forwards}
+@keyframes starsIn{to{opacity:.8}}
+.stage-brand{opacity:0;animation:brandIn 1s 7.35s forwards;text-shadow:0 0 18px #ffb45b88;color:#ffd38a;letter-spacing:1px}
+.stage-sub{opacity:0;animation:subIn .8s 8.05s forwards;color:#b9c7ef}
+.stage-chapter{opacity:0;animation:subIn .8s 8.55s forwards;color:#e6c99a}
+.stage-start{opacity:0;animation:subIn .8s 9.25s forwards;background:linear-gradient(110deg,#ff8a3d,#ffd166,#f5a623);color:#241308;box-shadow:0 0 25px #ff9d3d66;border:1px solid #ffe2a6}
+@keyframes brandIn{to{opacity:1;transform:translateY(0)}}@keyframes subIn{to{opacity:1;transform:translateY(0)}}
+/* Fresh quiz palette */
+.header,.card,.resultbox{background:linear-gradient(145deg,#1b2440,#25203b);border:1px solid #46517a;box-shadow:0 8px 24px #0005}
+.header strong{color:#ffc56b!important}.qtag{color:#ffc56b}.question{color:#f4f1ff}
+.option{background:#111a30;border-color:#455477;color:#fff}.option.selected{border-color:#ffbf69;background:#59402b}.option.mark-correct{border-color:#37d99a;background:#123d36}.option.mark-wrong{border-color:#ff6378;background:#4a2033}
+.next{background:linear-gradient(110deg,#48c6ef,#6e9cff);color:#081426}.prev{background:#414d6d}.submit{background:linear-gradient(110deg,#22c58b,#8bdc75);color:#082018}
+.timer{color:#ff758b}.score{color:#ffc56b}.stat{background:#121a30;border:1px solid #394765}
+
+
+/* User-operated pull cord: the sequence starts only after the learner pulls it */
+.pull-hint{position:absolute;z-index:8;left:50%;top:14px;transform:translateX(-50%);white-space:nowrap;
+ color:#ffe0a8;background:#160e0bdc;border:1px solid #9b7048;border-radius:22px;padding:9px 14px;
+ font-size:clamp(12px,3vw,15px);box-shadow:0 4px 18px #0008}
+.rope,.rope-knob{animation:none!important;touch-action:none;cursor:grab}
+.rope{height:78px;transform:none}
+.rope-knob{top:187px;transform:none;width:22px;height:22px;left:129px;border:2px solid #fff0c7;
+ box-shadow:0 0 10px #ffc66a;touch-action:none}
+.lamp-light,.lamp-halo,.sprout,.sprout i,.sprout b,.tricolor,.rose,.stage-stars,
+.stage-brand,.stage-sub,.stage-chapter,.stage-start{animation:none!important;opacity:0}
+.lamp-light{filter:drop-shadow(0 0 22px #ffc15d)}
+.stage.activated .lamp-light{animation:lampGlow .9s ease-out forwards!important}
+.stage.activated .lamp-halo{animation:haloOn 1s ease-out forwards!important}
+.stage.activated .sprout{animation:sproutGrow 1.25s ease-out forwards!important}
+.stage.activated .sprout.s2{animation-delay:.25s!important}
+.stage.activated .sprout.s3{animation-delay:.5s!important}
+.stage.activated .sprout i,.stage.activated .sprout b{animation:leafAppear .6s ease-out 1s forwards!important}
+.stage.activated .sprout.s2 i,.stage.activated .sprout.s2 b{animation-delay:1.25s!important}
+.stage.activated .sprout.s3 i,.stage.activated .sprout.s3 b{animation-delay:1.5s!important}
+.stage.activated .tricolor{animation:flagReveal 1s ease-out 2.7s forwards!important}
+.stage.activated .rose{animation:roseBloom 1.25s cubic-bezier(.2,1.4,.4,1) 3.8s forwards!important}
+.stage.activated .stage-stars{animation:starsIn 1s ease-out 4.5s forwards!important}
+.stage.activated~.stage-brand{animation:brandIn 1s ease-out 5s forwards!important}
+.stage.activated~.stage-sub{animation:subIn .8s ease-out 5.8s forwards!important}
+.stage.activated~.stage-chapter{animation:subIn .8s ease-out 6.3s forwards!important}
+.stage.activated~.stage-start{animation:subIn .8s ease-out 7s forwards!important}
+.stage-start{pointer-events:none}
+.stage.activated~.stage-start{pointer-events:auto}
+
+
+/* RCC digital-board power-on intro */
+html,body{width:100%;min-height:100%;background:#000!important}
+body{padding:0!important;overflow-x:hidden}
+.container{width:100%;max-width:none;margin:0 auto}
+.power-intro{position:relative;width:100%;height:100vh;min-height:520px;background:#000!important;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:20px}
+.power-off{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#000;z-index:5;transition:opacity .9s ease,visibility .9s ease}
+.off-bulb{width:28px;height:38px;border-radius:50% 50% 42% 42%;background:radial-gradient(circle at 35% 25%,#555,#171717 60%,#050505);border:2px solid #292929;box-shadow:0 0 0 5px #080808}
+.red-power{width:76px;height:76px;border-radius:50%;padding:0;border:3px solid #ff7777;background:radial-gradient(circle at 32% 25%,#ff7777,#e00022 58%,#76000d);color:#fff;font-size:38px;box-shadow:0 0 24px #d90028, inset 0 -7px 12px #76000d;cursor:pointer;touch-action:manipulation}
+.red-power:active{transform:scale(.94)}
+.power-caption{font-size:12px;letter-spacing:5px;color:#777}
+.power-on-scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;visibility:hidden;background:radial-gradient(ellipse at 50% 48%,#10201b 0%,#050a09 48%,#000 100%);transition:opacity 1s ease;padding:5vh 4vw}
+.power-intro.is-on .power-off{opacity:0;visibility:hidden;pointer-events:none}
+.power-intro.is-on .power-on-scene{opacity:1;visibility:visible}
+.bloom-garden{position:relative;width:min(78vw,620px);height:min(46vh,360px);margin-top:3vh}
+.garden-stem{position:absolute;bottom:12%;width:5px;height:0;border-radius:100%;background:linear-gradient(#8ce4a8,#176746);transform-origin:bottom;animation:stem-rise 1.2s ease-out forwards;animation-play-state:paused}
+.power-intro.is-on .garden-stem{animation-play-state:running}
+.stem-one{left:27%;animation-delay:.3s}.stem-two{left:50%;height:0;animation-delay:.65s}.stem-three{left:73%;animation-delay:.95s}
+.garden-stem i,.garden-stem b{position:absolute;width:34px;height:16px;background:linear-gradient(120deg,#9be7b5,#187451);border-radius:100% 0 100% 0;opacity:0;animation:leaf-open .6s ease 1.5s forwards;animation-play-state:paused}
+.power-intro.is-on .garden-stem i,.power-intro.is-on .garden-stem b{animation-play-state:running}
+.garden-stem i{left:-30px;top:45%}.garden-stem b{left:3px;top:65%;transform:rotate(180deg)}
+.bloom{position:absolute;width:76px;height:76px;opacity:0;transform:scale(.05);animation:flower-pop 1.1s cubic-bezier(.2,1.5,.4,1) forwards;animation-play-state:paused;filter:drop-shadow(0 0 13px #ffbad477)}
+.power-intro.is-on .bloom{animation-play-state:running}
+.flower-one{left:calc(27% - 35px);top:24%;animation-delay:1.4s}.flower-two{left:calc(50% - 35px);top:4%;animation-delay:1.8s}.flower-three{left:calc(73% - 35px);top:28%;animation-delay:2.2s}
+.bloom span{position:absolute;left:29px;top:3px;width:19px;height:38px;border-radius:80% 80% 50% 50%;transform-origin:50% 35px;background:linear-gradient(135deg,#fff0e8,#f2a0b8 65%,#b95782)}
+.bloom span:nth-child(2){transform:rotate(60deg)}.bloom span:nth-child(3){transform:rotate(120deg)}.bloom span:nth-child(4){transform:rotate(180deg)}.bloom span:nth-child(5){transform:rotate(240deg)}.bloom span:nth-child(6){transform:rotate(300deg)}
+.bloom b{position:absolute;left:32px;top:31px;width:13px;height:13px;border-radius:50%;background:#ffe99a;box-shadow:0 0 13px #fff0a9}
+@keyframes stem-rise{to{height:var(--h,190px)}}
+.stem-one{--h:175px}.stem-two{--h:230px}.stem-three{--h:165px}
+@keyframes leaf-open{to{opacity:1}}
+@keyframes flower-pop{0%{opacity:0;transform:scale(.05) rotate(-35deg)}75%{opacity:1;transform:scale(1.15) rotate(8deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+.rcc-title{font-family:Georgia,serif;text-align:center;font-size:clamp(24px,5vw,58px);letter-spacing:clamp(1px,.6vw,7px);color:#fff0d1;text-shadow:0 0 12px #e9b96c,0 0 30px #b77b39;margin:1vh 0 10px;opacity:0;animation:title-in 1.1s ease 3.3s forwards;animation-play-state:paused}
+.power-intro.is-on .rcc-title{animation-play-state:running}
+.rcc-subtitle{color:#c9ad80;letter-spacing:4px;font-size:clamp(10px,1.5vw,16px);opacity:0;animation:subtitle-in .8s ease 4s forwards;animation-play-state:paused}
+.power-intro.is-on .rcc-subtitle{animation-play-state:running}
+.rcc-start{margin-top:26px;padding:16px 38px;border-radius:30px;background:linear-gradient(100deg,#f4c46d,#fff0c7,#d69a46);color:#16100a;font-size:clamp(16px,2vw,22px);letter-spacing:2px;box-shadow:0 0 25px #e6b65b66;opacity:0;pointer-events:none;animation:subtitle-in .8s ease 4.8s forwards;animation-play-state:paused}
+.power-intro.is-on .rcc-start{animation-play-state:running;pointer-events:auto}
+@keyframes title-in{to{opacity:1;transform:translateY(0)}}
+@keyframes subtitle-in{to{opacity:1;transform:translateY(0)}}
+.quiz,.result{min-height:100vh;padding:24px!important;background:#0a0e16}
+@media(min-width:900px){.quiz,.result{padding:4vh 7vw!important}.question{font-size:clamp(24px,2.2vw,36px)}.option{font-size:clamp(19px,1.6vw,26px);padding:20px}}
+
+</style>
+</head>
+<body>
+<button class="full" onclick="fullscreen()">⛶ Fullscreen</button>
+<div class="container">
+<section class="intro power-intro" id="intro">
+  <div class="power-off" id="powerOff">
+    <div class="off-bulb" aria-hidden="true"></div>
+    <button class="red-power" id="redPower" type="button" aria-label="Digital board on">⏻</button>
+    <div class="power-caption">POWER</div>
+  </div>
+  <div class="power-on-scene" id="powerOnScene" aria-hidden="true">
+    <div class="bloom-garden">
+      <div class="garden-stem stem-one"><i></i><b></b></div>
+      <div class="garden-stem stem-two"><i></i><b></b></div>
+      <div class="garden-stem stem-three"><i></i><b></b></div>
+      <div class="bloom flower-one"><span></span><span></span><span></span><span></span><span></span><span></span><b></b></div>
+      <div class="bloom flower-two"><span></span><span></span><span></span><span></span><span></span><span></span><b></b></div>
+      <div class="bloom flower-three"><span></span><span></span><span></span><span></span><span></span><span></span><b></b></div>
+    </div>
+    <h1 class="rcc-title">RADIANT COACHING CENTRE</h1>
+    <p class="rcc-subtitle">BSEB • CLASS 12 PHYSICS</p>
+    <button class="rcc-start" id="startQuizButton" type="button" onclick="startQuiz()">START QUIZ ➜</button>
+  </div>
+</section>
+<section class="quiz" id="quiz">
+<div class="header">
+<strong style="color:#fbbf24">कक्षा 12वीं Physics Test</strong>
+<div class="timer">⏱ <span id="timer">25</span>s</div>
+</div>
+<div class="card"><div class="qtag" id="count"></div><div class="question" id="question"></div></div>
+<div class="options" id="options"></div>
+<div class="nav">
+<button class="prev" onclick="previous()">⬅ पिछला</button>
+<button class="next" id="next" onclick="next()">अगला ➡</button>
+</div>
+</section>
+<section class="result" id="result">
+<div class="resultbox">
+<div style="font-size:60px">🏆</div><h2>आपका परीक्षा परिणाम</h2>
+<p class="sub" style="opacity:1">RADIANT COACHING CENTRE</p>
+<div class="score"><span id="score">0</span>/40</div><h3 id="percent" style="color:#fbbf24"></h3><br>
+<div class="stats">
+<div class="stat">सही<strong style="color:#22c55e" id="correct">0</strong></div>
+<div class="stat">गलत<strong style="color:#ef4444" id="wrong">0</strong></div>
+<div class="stat">छूटे<strong id="skip">0</strong></div>
+</div><div class="review"><h2>📋 उत्तर जाँचें — सही और गलत</h2><div id="reviewList"></div></div></div>
+<button class="start" style="opacity:1;animation:none" onclick="restart()">🔄 दोबारा टेस्ट दें</button>
+</section>
+</div>
+<script>
+const questions = [
+{q:"प्रत्यावर्ती धारा (AC) की दिशा और परिमाण समय के साथ क्या होते हैं?",o:["स्थिर रहते हैं", "आवर्ती रूप से बदलते हैं", "केवल दिशा बदलती है", "केवल परिमाण बदलता है"],a:1},
+{q:"भारत में घरेलू AC की आवृत्ति कितनी होती है?",o:["25 Hz", "50 Hz", "60 Hz", "100 Hz"],a:1},
+{q:"AC का एक पूरा चक्र कितने कोणीय रेडियन के बराबर है?",o:["π", "2π", "π/2", "4π"],a:1},
+{q:"साइनाकार प्रत्यावर्ती धारा का समीकरण कौन-सा है?",o:["i=I₀ sin ωt", "i=I₀t", "i=I₀ cosh t", "i=I₀/ω"],a:0},
+{q:"प्रत्यावर्ती धारा का शिखर मान किससे दर्शाते हैं?",o:["I₀", "Irms", "Iavg", "R"],a:0},
+{q:"साइनाकार AC का RMS मान क्या होता है?",o:["I₀", "I₀/2", "I₀/√2", "√2 I₀"],a:2},
+{q:"साइनाकार AC का एक पूर्ण चक्र में औसत मान क्या होता है?",o:["शून्य", "I₀", "I₀/√2", "2I₀/π"],a:0},
+{q:"अर्धचक्र में साइनाकार धारा का औसत मान क्या है?",o:["I₀/2", "2I₀/π", "I₀/√2", "शून्य"],a:1},
+{q:"आवृत्ति और आवर्तकाल में संबंध क्या है?",o:["f=T", "f=1/T", "f=2T", "f=T²"],a:1},
+{q:"कोणीय आवृत्ति ω का सूत्र क्या है?",o:["2πf", "f/2π", "πf", "1/f"],a:0},
+{q:"शुद्ध प्रतिरोधी AC परिपथ में धारा और वोल्टेज के बीच कलांतर कितना होता है?",o:["π/2", "π", "शून्य", "π/4"],a:2},
+{q:"शुद्ध प्रेरक परिपथ में धारा, वोल्टेज से कितनी पीछे रहती है?",o:["π/2", "π", "शून्य", "2π"],a:0},
+{q:"शुद्ध संधारित्र परिपथ में धारा, वोल्टेज से कितनी आगे रहती है?",o:["π", "π/2", "शून्य", "π/4"],a:1},
+{q:"प्रेरकीय प्रतिघात XL का सूत्र क्या है?",o:["ωL", "1/ωL", "ωC", "1/ωC"],a:0},
+{q:"धारिता प्रतिघात XC का सूत्र क्या है?",o:["ωC", "1/ωC", "ωL", "1/ωL"],a:1},
+{q:"प्रेरकीय प्रतिघात आवृत्ति बढ़ने पर क्या होता है?",o:["घटता है", "बढ़ता है", "अपरिवर्तित रहता है", "शून्य हो जाता है"],a:1},
+{q:"धारिता प्रतिघात आवृत्ति बढ़ने पर क्या होता है?",o:["बढ़ता है", "घटता है", "अपरिवर्तित रहता है", "अनंत हो जाता है"],a:1},
+{q:"शुद्ध प्रेरक में औसत शक्ति कितनी होती है?",o:["VI", "VI/2", "शून्य", "V²/R"],a:2},
+{q:"शक्ति गुणांक किसके बराबर होता है?",o:["sin φ", "cos φ", "tan φ", "cot φ"],a:1},
+{q:"शुद्ध प्रतिरोधी परिपथ का शक्ति गुणांक कितना है?",o:["0", "0.5", "1", "∞"],a:2},
+{q:"शुद्ध प्रेरक या संधारित्र परिपथ का शक्ति गुणांक कितना होता है?",o:["1", "0", "0.5", "-1"],a:1},
+{q:"श्रृंखला LCR परिपथ का प्रतिबाधा Z क्या है?",o:["√[R²+(XL−XC)²]", "R+XL+XC", "XL−XC", "R²+XL²"],a:0},
+{q:"श्रृंखला LCR परिपथ में अनुनाद की शर्त क्या है?",o:["XL=XC", "XL>XC", "XC=0", "R=0"],a:0},
+{q:"अनुनाद पर प्रतिबाधा का मान क्या होता है?",o:["अधिकतम", "न्यूनतम और R के बराबर", "शून्य", "अनंत"],a:1},
+{q:"अनुनाद पर धारा का मान कैसा होता है?",o:["न्यूनतम", "अधिकतम", "शून्य", "अपरिवर्तित"],a:1},
+{q:"अनुनादी कोणीय आवृत्ति का सूत्र क्या है?",o:["1/√LC", "√LC", "L/C", "C/L"],a:0},
+{q:"ट्रांसफॉर्मर किस सिद्धांत पर कार्य करता है?",o:["स्वप्रेरण", "अन्योन्य प्रेरण", "ऊष्मीय प्रभाव", "प्रकाश विद्युत प्रभाव"],a:1},
+{q:"आदर्श ट्रांसफॉर्मर में ऊर्जा की कुल हानि कितनी मानी जाती है?",o:["शून्य", "50%", "100%", "25%"],a:0},
+{q:"स्टेप-अप ट्रांसफॉर्मर क्या बढ़ाता है?",o:["धारा", "वोल्टेज", "आवृत्ति", "प्रतिरोध"],a:1},
+{q:"स्टेप-डाउन ट्रांसफॉर्मर क्या घटाता है?",o:["वोल्टेज", "आवृत्ति", "फेरों की संख्या दोनों कुंडलियों में", "चुंबकीय फ्लक्स"],a:0},
+{q:"आदर्श ट्रांसफॉर्मर में Vs/Vp किसके बराबर है?",o:["Ns/Np", "Np/Ns", "Ip/Is", "Rp/Rs"],a:0},
+{q:"ट्रांसफॉर्मर DC पर सामान्यतः क्यों कार्य नहीं करता?",o:["DC में आवृत्ति शून्य होती है, बदलता फ्लक्स नहीं बनता", "DC का वोल्टेज अधिक होता है", "DC में प्रतिरोध शून्य होता है", "DC में धारा नहीं बहती"],a:0},
+{q:"विद्युत ऊर्जा के लंबी दूरी संचरण में उच्च वोल्टेज क्यों उपयोग करते हैं?",o:["धारा और I²R हानि घटाने के लिए", "आवृत्ति बढ़ाने के लिए", "प्रतिरोध बढ़ाने के लिए", "शक्ति बढ़ाने के लिए"],a:0},
+{q:"AC परिपथ में तात्कालिक शक्ति p किसके बराबर है?",o:["v×i", "v+i", "v/i", "i²/v"],a:0},
+{q:"वाटहीन धारा किस परिपथ में होती है?",o:["शुद्ध प्रतिरोधी", "शुद्ध प्रेरकीय या धारितीय", "केवल बैटरी", "केवल DC"],a:1},
+{q:"LCR परिपथ में यदि XL>XC हो तो परिपथ कैसा होता है?",o:["धारितीय", "प्रेरकीय", "प्रतिरोधी", "अनुनादी"],a:1},
+{q:"LCR परिपथ में यदि XC>XL हो तो परिपथ कैसा होता है?",o:["प्रेरकीय", "धारितीय", "शुद्ध प्रतिरोधी", "अनुनादी"],a:1},
+{q:"AC वोल्टमीटर किस मान को मापता है?",o:["शिखर मान", "RMS मान", "औसत मान हमेशा", "तात्कालिक मान"],a:1},
+{q:"भारत में AC का आवर्तकाल लगभग कितना है?",o:["0.02 s", "0.2 s", "2 s", "50 s"],a:0},
+{q:"चोक कुंडली का उपयोग AC परिपथ में किसलिए किया जाता है?",o:["कम शक्ति हानि के साथ धारा सीमित करने", "वोल्टेज को हमेशा दोगुना करने", "आवृत्ति शून्य करने", "धारा को DC बनाने"],a:0}
+];
+let index=0,answers=Array(questions.length).fill(null),time=25,interval=null,started=false;
+function startQuiz(){
+ if(started)return;started=true;
+ document.getElementById("intro").style.display="none";
+ document.getElementById("quiz").style.display="block";
+ index=0;render();startQuestionTimer();
+}
+function startQuestionTimer(){
+ clearInterval(interval);time=25;document.getElementById("timer").textContent=time;
+ interval=setInterval(()=>{time--;document.getElementById("timer").textContent=time;if(time<=0){clearInterval(interval);if(index<questions.length-1){index++;render();startQuestionTimer();}else{showResult();}}},1000);
+}
+function render(){
+ const q=questions[index];document.getElementById("count").textContent=`प्रश्न ${index+1} / ${questions.length}`;
+ document.getElementById("question").textContent=q.q;const box=document.getElementById("options");box.innerHTML="";
+ q.o.forEach((option,i)=>{
+  const b=document.createElement("button");
+  const chosen=answers[index], answered=chosen!==null, isCorrectOption=i===q.a, isChosen=i===chosen;
+  b.className="option"+(isChosen?" selected":"");
+  if(answered && isCorrectOption)b.classList.add("mark-correct");
+  if(answered && isChosen && !isCorrectOption)b.classList.add("mark-wrong");
+  const label=document.createElement("span");label.textContent="("+String.fromCharCode(65+i)+") "+option;b.appendChild(label);
+  if(answered && isCorrectOption){const bulb=document.createElement("span");bulb.className="bulb green";bulb.textContent="💡";bulb.title="सही उत्तर";b.appendChild(bulb);}
+  else if(answered && isChosen){const bulb=document.createElement("span");bulb.className="bulb red";bulb.textContent="💡";bulb.title="गलत उत्तर";b.appendChild(bulb);}
+  b.onclick=()=>{answers[index]=i;render();};box.appendChild(b);
+ });
+ const nextBtn=document.getElementById("next");nextBtn.textContent=index===questions.length-1?"जमा करें (Submit)":"अगला ➡";nextBtn.className=index===questions.length-1?"submit":"next";
+}
+function previous(){if(index>0){index--;render();startQuestionTimer();}}
+function next(){if(index<questions.length-1){index++;render();startQuestionTimer();}else{clearInterval(interval);showResult();}}
+function showResult(){
+ clearInterval(interval);document.getElementById("quiz").style.display="none";document.getElementById("result").style.display="block";
+ let correct=0,wrong=0,skip=0;questions.forEach((q,i)=>{if(answers[i]===null)skip++;else if(answers[i]===q.a)correct++;else wrong++;});
+ document.getElementById("score").textContent=correct;document.getElementById("correct").textContent=correct;document.getElementById("wrong").textContent=wrong;document.getElementById("skip").textContent=skip;
+ document.getElementById("percent").textContent="प्रतिशत: "+(correct/questions.length*100).toFixed(2)+"%";
+ const review=document.getElementById("reviewList");review.innerHTML="";
+ questions.forEach((q,i)=>{
+   const chosen=answers[i], isSkip=chosen===null, isRight=chosen===q.a;
+   const item=document.createElement("div");
+   item.className="review-item "+(isSkip?"skip":isRight?"good":"bad");
+   const status=isSkip?"छोड़ा गया":isRight?"सही उत्तर ✓":"गलत उत्तर ✗";
+   const chosenText=isSkip?"उत्तर नहीं दिया":String.fromCharCode(65+chosen)+". "+q.o[chosen];
+   const correctText=String.fromCharCode(65+q.a)+". "+q.o[q.a];
+   item.innerHTML=`<div class="review-status">प्रश्न ${i+1}: ${status}</div><p><b>${q.q}</b></p><p class="${isRight?"answer-correct":isSkip?"":"answer-wrong"}">आपका उत्तर: ${chosenText}</p><p class="answer-correct">सही उत्तर: ${correctText}</p>`;
+   review.appendChild(item);
+ });
+ window.scrollTo(0,0);
+}
+function restart(){clearInterval(interval);index=0;answers=Array(questions.length).fill(null);time=25;started=false;document.getElementById("result").style.display="none";document.getElementById("intro").style.display="flex";document.getElementById("timer").textContent=25;window.scrollTo(0,0);}
+function fullscreen(){try{if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}catch(e){}}
+
+/* Pull the cord with a finger/mouse; do not autoplay the intro */
+(() => {
+ const stage=document.getElementById('lampStage');
+ const cord=document.getElementById('lampRope');
+ const knob=document.getElementById('ropeKnob');
+ const hint=document.getElementById('pullHint');
+ if(!stage||!cord||!knob)return;
+ let dragging=false,startY=0,pull=0,done=false;
+ const move=e=>{
+   if(!dragging||done)return;
+   const dy=Math.max(0,Math.min(100,e.clientY-startY));
+   pull=dy;
+   cord.style.height=(78+dy*.55)+'px';
+   cord.style.transform=`rotate(${Math.min(12,dy*.12)}deg)`;
+   knob.style.top=(187+dy)+'px';
+   knob.style.transform=`translateX(${Math.min(7,dy*.06)}px)`;
+   if(dy>=58)activate();
+ };
+ const activate=()=>{
+   if(done)return; done=true; dragging=false;
+   stage.classList.add('activated');
+   hint.textContent='✨ लैम्प जल उठा! देखिए…';
+   cord.style.height='110px'; cord.style.transform='rotate(8deg)';
+   knob.style.top='245px';
+   try{knob.releasePointerCapture?.(activePointer)}catch(_){}
+ };
+ let activePointer=null;
+ knob.addEventListener('pointerdown',e=>{
+   if(done)return;
+   dragging=true;activePointer=e.pointerId;startY=e.clientY;
+   knob.setPointerCapture(e.pointerId);hint.textContent='नीचे खींचते जाइए…';
+   e.preventDefault();
+ });
+ knob.addEventListener('pointermove',move);
+ knob.addEventListener('pointerup',()=>{if(!done){dragging=false;hint.textContent='थोड़ा और नीचे खींचें 👇';}});
+ knob.addEventListener('pointercancel',()=>{dragging=false;});
+})();
+
+
+// Power button starts the flower-and-brand reveal on the digital board.
+document.getElementById('redPower').addEventListener('click',()=>{
+  document.getElementById('intro').classList.add('is-on');
+});
+
+</script>
+</body>
+</html>
